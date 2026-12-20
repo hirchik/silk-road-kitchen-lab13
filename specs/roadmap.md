@@ -2,8 +2,8 @@
 
 ## Phase 1 — Home and navigation
 
-- [ ] Build the responsive shell with Expo Router tabs and a restaurant photo.
-- [ ] Add opening hours, location and booking and menu actions.
+- [x] Build the responsive shell with Expo Router tabs and a restaurant photo.
+- [x] Add opening hours, location and booking and menu actions.
 
 ## Phase 2 — Menu and dish details
 

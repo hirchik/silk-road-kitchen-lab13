@@ -12,8 +12,8 @@
 
 ## Phase 3 — Table availability
 
-- [ ] Search local tables for a free slot in Tashkent time.
-- [ ] Connect date, time and party controls to search and show alternatives.
+- [x] Search local tables for a free slot in Tashkent time.
+- [x] Connect date, time and party controls to search and show alternatives.
 
 ## Phase 4 — Pre-order and confirmation
 

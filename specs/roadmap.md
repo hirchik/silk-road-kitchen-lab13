@@ -1,26 +1,28 @@
 # Roadmap
 
-Phases are small: each one is a slice of the app that can be built, checked
-and merged on its own.
+## Phase 1 — Home and navigation
 
-## Phase 1 — Home screen
-- [ ] Remove the example code of the Expo template (`npm run reset-project`)
-- [ ] Tab bar with Home, Menu and My Bookings
-- [ ] Home screen as in `docs/wireframes/`: restaurant name, photo, opening
-      hours, "Book a table" and "View menu" buttons
+- [ ] Build the responsive shell with Expo Router tabs and a restaurant photo.
+- [ ] Add opening hours, location and booking and menu actions.
 
-## Phase 2 — Menu
-- [ ] Mock data for menu items, following the `MenuItem` class
-- [ ] Menu screen grouped by category, with photo, name and price in UZS
-- [ ] Dish details screen
+## Phase 2 — Menu and dish details
 
-## Phase 3 — Book a table
-- [ ] TODO: use your wireframes and the sequence diagram
+- [ ] Build a menu using local photos and TypeScript records.
+- [ ] Add category filters, details and portion controls.
 
-## Phase 4 — Pre-order
-- [ ] TODO
+## Phase 3 — Table availability
 
-## Phase 5 — My Bookings
-- [ ] TODO
+- [ ] Search local tables for a free slot in Tashkent time.
+- [ ] Connect date, time and party controls to search and show alternatives.
 
-Later (not planned yet): online payment, reviews, loyalty points.
+## Phase 4 — Pre-order and confirmation
+
+- [ ] Add order review, contact checks and a kitchen start time.
+- [ ] Recheck capacity and the deadline. Save the booking and kitchen ticket.
+
+## Phase 5 — My bookings and cancellation
+
+- [ ] Separate upcoming visits from cancelled and past reservations.
+- [ ] Confirm cancellation, remove the kitchen ticket and free the table.
+
+Future work includes a shared booking server, kitchen display and reminders.

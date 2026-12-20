@@ -1,26 +1,17 @@
 # Mission
 
-## Why
-Silk Road Kitchen loses money every busy evening: some guests book and do not
-come, and others wait too long for dishes that take an hour to cook.
-TODO: one or two sentences on what the app changes for the restaurant.
+Silk Road Kitchen in Tashkent wants fewer empty tables and shorter dinner waits. Guests can plan a visit, see what it costs and cancel if plans change. The kitchen can start slow dishes before arrival.
 
-## What the app does
-A mobile app where guests browse the menu, book a table, and pre-order their
-dishes so the food is ready when they arrive.
+## Who benefits
 
-## Who it serves
-- **Guests** — TODO: who are they and what do they want?
-- **Kitchen staff** — TODO
-- **TODO** — any other user?
+- Guests, including older family members, need clear prices, generous controls and a booking reference.
+- Malika needs item counts at least two hours ahead and a start time based on the slowest dish.
+- Aziza needs capacity checks and an easy cancellation path. Dilshod wants to reduce no-shows.
 
-## Scope of the first version (MVP)
-- Browse the menu with photos and prices in UZS
-- TODO: list the other features from your user flow
+## First release
 
-## Not in the first version
-- Online payment
-- TODO: what else will you leave out?
+Browse dishes and preparation times, select a free table, change a full slot, add optional dishes, submit contact details, review the confirmation and cancel a saved visit. This is a local simulation. Payment, accounts, delivery, reviews and real staff communications are outside this release.
 
-## What success looks like
-TODO: how will Dilshod know the app works? (for example, a measurable goal)
+## Proposed pilot measures
+
+Compare four weekends with the preceding four. Aim for a median wait under 15 minutes for pre-ordered meals and a 20% relative drop in the share of confirmed tables left empty.

@@ -1,3 +1,4 @@
+import { Bag } from '../../food';
 import { Text, View } from 'react-native';
 import { router, usePathname } from 'expo-router';
 import { Tabs } from 'expo-router/js-tabs';
@@ -41,7 +42,7 @@ export default function TabLayout(){
   return <SafeAreaView style={{flex:1,backgroundColor:c.paper}}>
     <View style={{borderBottomWidth:wide?1:0,borderColor:c.line}}>
       <View style={[s.wrap,s.between,{minHeight:wide?78:68}]}>
-        <Brand/>{wide&&<Navigation/>}
+        <Brand/>{wide&&<Navigation/>}<Bag/>
       </View>
     </View>
     <Tabs tabBar={()=>null} screenOptions={{headerShown:false,sceneStyle:{backgroundColor:c.paper}}}>

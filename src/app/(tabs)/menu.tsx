@@ -1,3 +1,11 @@
-import { Text } from 'react-native';
+import { ScrollView, Text, View } from 'react-native';
 import { s } from '../../ui';
-export default function Menu(){return <Text style={[s.wrap,s.title]}>Menu</Text>}
+import { MenuList } from '../../food';
+
+export default function Menu(){
+  return <ScrollView>
+    <View style={[s.wrap,{paddingVertical:24,gap:20,paddingBottom:40}]}>
+      <Text style={s.title}>Menu</Text><MenuList/>
+    </View>
+  </ScrollView>
+}

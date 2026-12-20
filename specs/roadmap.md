@@ -7,8 +7,8 @@
 
 ## Phase 2 — Menu and dish details
 
-- [ ] Build a menu using local photos and TypeScript records.
-- [ ] Add category filters, details and portion controls.
+- [x] Build a menu using local photos and TypeScript records.
+- [x] Add category filters, details and portion controls.
 
 ## Phase 3 — Table availability
 

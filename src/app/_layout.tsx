@@ -1,3 +1,4 @@
+import { BasketProvider } from '../basket';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
@@ -9,8 +10,8 @@ import { c } from '../ui';
 export default function Layout(){
   const [loaded,error]=useFonts({DM:DMSans_400Regular,Bold:DMSans_700Bold,Display:Fraunces_500Medium});
   if(!loaded&&!error) return null;
-  return <>
+  return <BasketProvider>
     <StatusBar style="dark"/>
     <Stack screenOptions={{headerShown:false,contentStyle:{backgroundColor:c.paper}}}/>
-  </>;
+  </BasketProvider>;
 }

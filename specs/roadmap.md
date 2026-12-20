@@ -22,7 +22,7 @@
 
 ## Phase 5 — My bookings and cancellation
 
-- [ ] Separate upcoming visits from cancelled and past reservations.
-- [ ] Confirm cancellation, remove the kitchen ticket and free the table.
+- [x] Separate upcoming visits from cancelled and past reservations.
+- [x] Confirm cancellation, remove the kitchen ticket and free the table.
 
 Future work includes a shared booking server, kitchen display and reminders.

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {request,confirm,arrival,kitchenQueue} from '../src/reservations.ts';
+import {cancel,request,confirm,arrival,kitchenQueue} from '../src/reservations.ts';
 import {dishes} from '../src/menu.ts';
 
 const slot={date:'2026-12-25',time:'19:00',guests:4};
@@ -26,4 +26,15 @@ test('Invalid contacts and quantities do not create a booking',()=>{
   for(const phone of ['','123','+abcdef1234567'])assert.throws(()=>request(slot,{...contact,phone},items,[],now));
   assert.throws(()=>request(slot,{...contact,name:' '},items,[],now));
   assert.throws(()=>request(slot,contact,[{...items[0],quantity:0}],[],now));
+});
+test('Cancellation releases capacity, keeps history and withdraws the kitchen ticket',()=>{
+  const party={...slot,guests:8};
+  const b=confirm(request(party,contact,items,[],now));
+  assert.throws(()=>request(party,contact,items,[b],now));
+  const cancelled=cancel([b],b.number,now);
+  assert.equal(cancelled[0].status,'cancelled');
+  assert.equal(kitchenQueue(cancelled).length,0);
+  assert.equal(request(party,contact,items,cancelled,now).table.number,b.table.number);
+  assert.throws(()=>cancel([b],b.number,arrival(party)));
+  assert.throws(()=>cancel(cancelled,b.number,now));
 });

@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useContext, useState, useEffect, useRef, type ReactNode } from 'react';
 import { dishes } from './menu';
-import { confirm, request, kitchenQueue, type Slot, type Booking, type Customer } from './reservations';
+import { cancel, confirm, request, kitchenQueue, type Slot, type Booking, type Customer } from './reservations';
 
 const key='silk-road-kitchen.visits.v1';
 async function readVisits():Promise<Booking[]>{
@@ -47,7 +47,8 @@ function useCart(){
     setPortions({});setSlot(undefined);
     return updated[0].number;
   }
-  return {slot,setSlot,bookings,items,count,portions,change,reserve,busy,reload,storageError,clear:()=>setPortions({})};
+  async function cancelVisit(number:string){await save(list=>cancel(list,number,Date.now()))}
+  return {slot,setSlot,bookings,cancelVisit,items,count,portions,change,reserve,busy,reload,storageError,clear:()=>setPortions({})};
 }
 const Basket=createContext<ReturnType<typeof useCart>|null>(null);
 export function BasketProvider({children}:{children:ReactNode}){

@@ -72,3 +72,8 @@ export function confirm(booking:Booking):Booking{
   if(booking.status!=='requested')throw new Error('Booking already processed.');
   return {...booking,status:'confirmed'};
 }
+export function cancel(list:Booking[],number:string,now:number):Booking[]{
+  const booking=list.find(b=>b.number===number);
+  if(!booking||booking.status!=='confirmed'||arrival(booking)<=now)throw new Error('This visit can no longer be cancelled.');
+  return list.map(b=>b.number===number?{...b,status:'cancelled'}:b);
+}

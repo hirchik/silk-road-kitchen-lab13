@@ -1,3 +1,4 @@
+import { Picks } from '../../food';
 import { Image, ScrollView, Text, View, StyleSheet, useWindowDimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
@@ -23,6 +24,7 @@ export default function Home(){
           </View>
         </LinearGradient>
       </View>
+      <Picks/>
     </View>
   </ScrollView>
 }

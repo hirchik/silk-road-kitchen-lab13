@@ -25,4 +25,9 @@
 - [x] Separate upcoming visits from cancelled and past reservations.
 - [x] Confirm cancellation, remove the kitchen ticket and free the table.
 
+## Phase 6 — Usability and handoff
+
+- [ ] Keep review actions in reach, improve mouse access to dates and apply the brand icon.
+- [ ] Prepare a local web preview, screenshot and reproducible checks.
+
 Future work includes a shared booking server, kitchen display and reminders.

@@ -1,3 +1,4 @@
+import type { MenuItem } from './menu';
 export type Slot={date:string;time:string;guests:number};
 export type Table={number:number;seats:number};
 export type Occupancy=Slot & {table:Table;status:'requested'|'confirmed'|'cancelled'};
@@ -31,4 +32,43 @@ export function findFreeTable(slot:Slot,bookings:Occupancy[],now:number){
 export function alternatives(slot:Slot,bookings:Occupancy[],now:number){
   const distance=(time:string)=>Math.abs(arrival({...slot,time})-arrival(slot));
   return times.filter(time=>findFreeTable({...slot,time},bookings,now)).sort((a,b)=>distance(a)-distance(b)).slice(0,3);
+}
+
+export type Customer={name:string;phone:string};
+export type OrderItem={item:MenuItem;quantity:number};
+export type PreOrder={items:OrderItem[];amountUZS:number;startAt:number};
+export type Booking=Occupancy & {number:string;customer:Customer;preOrder?:PreOrder};
+
+export function subtotal(line:OrderItem){return line.item.priceUZS*line.quantity}
+export function total(items:OrderItem[]){return items.reduce((sum,line)=>sum+subtotal(line),0)}
+export function kitchenStart(slot:Slot,items:OrderItem[]){
+  const longest=Math.max(...items.map(line=>line.item.prepMinutes));
+  return arrival(slot)-longest*minutes;
+}
+export function kitchenQueue(bookings:Booking[]){
+  return bookings.flatMap(b=>b.status==='confirmed'&&b.preOrder?[{
+    number:b.number,table:b.table.number,startAt:b.preOrder.startAt,
+    dishes:b.preOrder.items.map(({item,quantity})=>({name:item.name,quantity}))
+  }]:[]).sort((a,b)=>a.startAt-b.startAt)
+}
+export function contactError({name,phone}:Customer){
+  if(name.trim().length<2)return 'Enter your name.';
+  if(!/^\+?[0-9 ()-]+$/.test(phone.trim())||!/^\d{7,15}$/.test(phone.replace(/\D/g,'')))return 'Enter a phone number with 7 to 15 digits.';
+  return '';
+}
+export function request(slot:Slot,contact:Customer,items:OrderItem[],bookings:Booking[],now:number):Booking{
+  const issue=contactError(contact);
+  if(issue)throw new Error(issue);
+  const table=findFreeTable(slot,bookings,now);
+  if(!table)throw new Error('This time is unavailable. Choose another time.');
+  if(items.length&&!canOrder(slot,now))throw new Error('Choose a later time or remove the dishes.');
+  if(items.some(i=>!Number.isInteger(i.quantity)||i.quantity<1||i.quantity>99))throw new Error('Check the portions.');
+  const preOrder=items.length?{items,amountUZS:total(items),startAt:kitchenStart(slot,items)}:undefined;
+  const customer={name:contact.name.trim(),phone:contact.phone.trim()};
+  const number='SRK-'+(now.toString(36).slice(-5)+bookings.length.toString(36)).toUpperCase();
+  return {...slot,customer,table,preOrder,number,status:'requested'};
+}
+export function confirm(booking:Booking):Booking{
+  if(booking.status!=='requested')throw new Error('Booking already processed.');
+  return {...booking,status:'confirmed'};
 }

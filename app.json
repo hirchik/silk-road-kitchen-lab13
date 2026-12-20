@@ -6,6 +6,7 @@
     "orientation": "default",
     "scheme": "silkroadkitchen",
     "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
     "plugins": [
       "expo-router",
       "expo-font"
@@ -14,7 +15,8 @@
       "supportsTablet": true
     },
     "web": {
-      "output": "single"
+      "output": "single",
+      "favicon": "./assets/icon.png"
     }
   }
 }

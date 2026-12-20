@@ -17,8 +17,8 @@
 
 ## Phase 4 — Pre-order and confirmation
 
-- [ ] Add order review, contact checks and a kitchen start time.
-- [ ] Recheck capacity and the deadline. Save the booking and kitchen ticket.
+- [x] Add order review, contact checks and a kitchen start time.
+- [x] Recheck capacity and the deadline. Save the booking and kitchen ticket.
 
 ## Phase 5 — My bookings and cancellation
 
